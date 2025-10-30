@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to the Workshop!</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    /* --- Basic Page Setup --- */
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
+                   Helvetica, Arial, sans-serif;
+      /* Light blue background as requested */
+      background-color: #e0f7fa; 
+      /* Prevents horizontal scrollbar from T-Rex animation */
+      overflow-x: hidden; 
+    }
+
+    body {
+      /* This layout stacks the main content and footer vertically */
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* --- Main Content Area (to center the card) --- */
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* This makes the main area take up all available space */
+      flex-grow: 1; 
+      padding: 2rem;
+    }
+
+    /* --- The Interactive Content Card --- */
+    .content-card {
+      background: #ffffff;
+      border-radius: 16px;
+      /* A soft shadow for a "floating" effect */
+      box-shadow: 0 8px 25px rgba(0, 80, 100, 0.1);
+      padding: 2.5rem 3rem;
+      max-width: 6000px;
+      width: 70%;
+      text-align: center;
+      /* Keeps the card in front of the T-Rex */
+      z-index: 5; 
+
+      /* This is the hover animation! */
+      transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+    }
+
+    /* This makes the card "lift up" on hover */
+    .content-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(0, 80, 100, 0.15);
+    }
+
+    /* --- T-Rex Running Animation --- */
+    .t-rex {
+      position: fixed;
+      font-size: 4rem;
+      /* Runs just above the footer area */
+      bottom: 100px; 
+      /* Behind the card, in front of the background */
+      z-index: 1; 
+
+      /* Animation: 'run-across' 15 seconds, linear, repeats forever */
+      animation: run-across 15s linear infinite;
+    }
+
+    /* This defines the 'run-across' animation */
+    @keyframes run-across {
+      0% {
+        /* Start off-screen left, facing right */
+        transform: translateX(-10vw) scaleX(-1);
+      }
+      49.9% {
+        /* Run all the way to the right edge */
+        transform: translateX(100vw) scaleX(-1);
+      }
+      50% {
+        /* At the edge, flip to face left */
+        transform: translateX(100vw) scaleX(1);
+      }
+      99.9% {
+        /* Run all the way back to the left edge */
+        transform: translateX(-10vw) scaleX(1);
+      }
+      100% {
+        /* At the edge, flip back to face right */
+        transform: translateX(-10vw) scaleX(-1);
+      }
+    }
+
+    /* --- Text Styling & Decorations --- */
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+
+    /* This creates the Google-colored gradient title */
+    .g-title {
+      background: linear-gradient(90deg, #4285F4, #DB4437, #F4B400, #0F9D58);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      display: inline-block; /* Required for gradient to work */
+      font-size: 35px;
+    }
+
+    .g-title1 {
+      background: linear-gradient(90deg, #4285F4, #DB4437, #F4B400, #0F9D58);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      display: inline-block; /* Required for gradient to work */
+      font-size: 50px;
+    }
+
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #333;
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #555;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* --- Footer Styling --- */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 1.5rem 1rem;
+      color: #666;
+      width: 100%;
+      box-sizing: border-box;
+      /* Keeps footer content clean and above T-Rex's path */
+      z-index: 5; 
+      position: relative; 
+    }
+
+    footer p {
+      font-size: 1rem;
+      color: #444;
+      margin-bottom: 1rem;
+    }
+    
+    /* Styling for the social media "pills" */
+    .social-links a {
+      display: inline-flex; /* Neatly aligns icon and text */
+      align-items: center;
+      text-decoration: none;
+      color: #0073b1; /* LinkedIn Blue */
+      background: #fff;
+      padding: 0.6rem 1.2rem;
+      margin: 0.25rem 0.5rem;
+      border-radius: 25px; /* Pill shape */
+      font-weight: 600;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    /* Specific color for Instagram */
+    .social-links a[href*="instagram"] {
+      color: #E1306C; 
+    }
+    
+    /* === NEW CSS RULE === */
+    /* Specific color for Google Drive link */
+    .social-links a[href*="drive.google.com"] {
+      color: #0F9D58; /* Google Green */
+    }
+    
+    /* Icon styling */
+    .social-links a i {
+      margin-right: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    /* Hover effect for social links */
+    .social-links a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="t-rex">🦖</div>
+
+  <main class="container">
+    
+    <div class="content-card">
+      <h1 class="g-title">Welcome to</h1>
+      <h1 class="g-title1">Your Journey into Google Products and Compute Engine</h1>
+      <h2>Hello from T-Rex</h2>
+      <p>Please ask as much questions as you can. Please feel free to stop me when you have any questions.</p>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Prepared by Min Han</p>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/laiminhan/" target="_blank">
+        <i class="fab fa-linkedin"></i> LinkedIn
+      </a>
+      <a href="https://drive.google.com/drive/folders/1JMRxOKfPbhftOY0MJooB91afujD1lUKC?usp=sharing" target="_blank">
+        <i class="fas fa-book"></i> Workshop Documentation
+      </a>
+      <a href="https://www.instagram.com/2004_minhan" target="_blank">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+      
+    </div>
+  </footer>
+
+</body>
+</html>
